@@ -37,10 +37,13 @@ from deepska.glitch.data.paper_inputs import (
     rho_d,
     rho_min,
     t_end,
+    vela_path,
 )
 from deepska.glitch.data.paper_vela import paper_vela
 from deepska.glitch.glitch_rise_model.drag.make_b_profile import make_b_profile
 from deepska.glitch.glitch_rise_model.eos.negele_vautherin_electron_crust import p_crust
+
+vela_2016_default = PaperInputs.vela_2016_default()
 
 # settings: change these
 # input name -> the values to try, any of the INPUTS below; first sets the hue, second
@@ -70,20 +73,20 @@ batch = 125
 INPUTS = {
     "eos": p_crust,
     "b_profile": b_profiles,
-    "rho_d": rho_d,
-    "rho_cc": rho_cc,
-    "rho_min": rho_min,
-    "m0": m0,
-    "r0": r0,
+    "rho_d": vela_2016_default.rho_d,
+    "rho_cc": vela_2016_default.rho_cc,
+    "rho_min": vela_2016_default.rho_min,
+    "m0": vela_2016_default.m0,
+    "r0": vela_2016_default.r0,
     "b_core": 5e-5,
-    "omega0": omega0,
-    "dom_crit": dom_crit,
-    "dr": dr,
-    "n_tov": n_tov,
-    "n_shells": n_shells,
-    "dt": dt,
-    "n_t": n_t,
-    "profile_steps": PROFILE_STEPS,
+    "omega0": vela_2016_default.omega0,
+    "dom_crit": vela_2016_default.dom_crit,
+    "dr": vela_2016_default.dr,
+    "n_tov": vela_2016_default.n_tov,
+    "n_shells": vela_2016_default.n_shells,
+    "dt": vela_2016_default.dt,
+    "n_t": vela_2016_default.n_t,
+    "profile_steps": vela_2016_default.PROFILE_STEPS,
 }
 folder = "sweeps"  # made in the folder you run from
 
@@ -105,11 +108,13 @@ def test_regression_sweep(
     moving this code somewhere common inside the package (maybe a workflows / analysis
     folder?) so that it's not repeated.
     """
-    vela = paper_vela(t_end)
-    t_hist = dt * np.arange(1, n_t + 1)  # time of every step
+    vela = paper_vela(vela_path, vela_2016_default.t_end)
+    t_hist = vela_2016_default.dt * np.arange(
+        1, vela_2016_default.n_t + 1
+    )  # time of every step
     batching = Batching(batch, cores)
 
-    summary = make_run_summary(t_hist, vela, dt, keep_dnu=keep_dnu)
+    summary = make_run_summary(t_hist, vela, vela_2016_default.dt, keep_dnu=keep_dnu)
     out, values, draws = run_sweep(INPUTS, sweep_over, summary, batching, matrix=matrix)
     best, where = closest_run(out["rms"], values, matrix=matrix)
 
