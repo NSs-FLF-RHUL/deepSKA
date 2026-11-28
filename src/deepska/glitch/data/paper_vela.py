@@ -1,6 +1,10 @@
 # Copyright (C) 2026 Isaac Dodds, Royal Holloway University of London
 """The Vela data as the paper figures use it."""
 
+from deepska.glitch.data.paper_inputs import PaperInputs
+from deepska.glitch.data.vela_data import vela_data
+from deepska.glitch.data.vela_up_to import vela_up_to
+from deepska.glitch.kinds import Vela
 import io
 from pathlib import Path
 
@@ -51,37 +55,7 @@ def vela_from_glitch(
     return t_bins, vela_from0, dt_shift, cum_data
 
 
-def vela_data(
-    path: str | Path | io.StringIO, t_g: float, t_0: float, width: float
-) -> tuple[np.ndarray, ...]:
-    """
-    Read the Vela timing residuals and bin them.
-
-    The pre glitch mean is taken off first.
-
-    :param path: Path to the csv of mjd and residual in ns.
-    :param t_g: Glitch time in MJD.
-    :param t_0: Time in MJD that the pre glitch mean is taken up to.
-    :param width: Bin width in s.
-    :returns t_bins: Bin centres from the glitch on in s.
-    :returns vela_from0: Mean residual in each of those bins in ms.
-    :returns dt_shift: Residual in the glitch bin in ms.
-    :returns cum_data: Running sum of the residuals above dt_shift in ms.
-    :returns centre: Centre of every bin in s, including before the glitch.
-    :returns vela_bin: Mean residual in every bin in ms.
-    :returns sec: Time of every pulse in s from the glitch.
-    :returns res: Residual of every pulse in ms.
-    """
-    mjd, res = np.loadtxt(path, delimiter=",", skiprows=1, unpack=True)
-    # take off the pre glitch mean, ns -> ms
-    res = (res - res[mjd <= t_0].mean()) * ns / ms
-    sec = (mjd - t_g) * day
-    centre, vela_bin = bin_series(sec, res, width)  # one bin centred on t = 0
-    t_bins, vela_from0, dt_shift, cum_data = vela_from_glitch(centre, vela_bin)
-    return t_bins, vela_from0, dt_shift, cum_data, centre, vela_bin, sec, res
-
-
-def paper_vela(t_max: float, path: str | Path | io.StringIO | None = None) -> Vela:
+def paper_vela(path: str, t_max: float) -> Vela:
     """
     Load the Vela data with the glitch time and bin width of the paper.
 
@@ -89,16 +63,10 @@ def paper_vela(t_max: float, path: str | Path | io.StringIO | None = None) -> Ve
     :param t_max: Time after the glitch in s that the binned arrays are cut at.
     :returns: The Vela arrays the figures need.
     """
-    if path is None:
-        source_req = requests.get(
-            "https://github.com/NSs-FLF-RHUL/deepSKA/releases/download/glitchsim-regression-outputs/palfreyman2018_vela_glitch_residuals.csv",
-            timeout=60,
-        )
-
-        path = io.StringIO(source_req.text)
+    vela_2016_default = PaperInputs.vela_2016_default()
 
     t_bins, vela_bin, dt_shift, cum_data, t_all, vela_all, t_raw, res_raw = vela_data(
-        path, t_g, t_0, vela_bin_width
+        path, vela_2016_default.t_g, vela_2016_default.t_0, vela_2016_default.vela_bin_width
     )
     t_bins, vela_bin, cum_data = vela_up_to(t_bins, vela_bin, cum_data, t_max)
     return Vela(t_bins, vela_bin, dt_shift, cum_data, t_all, vela_all, t_raw, res_raw)
