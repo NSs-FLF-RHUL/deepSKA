@@ -32,7 +32,7 @@ from deepska.glitch.analysis.drawn_runs import drawn_runs
 from deepska.glitch.analysis.make_run_residual import make_run_residual
 from deepska.glitch.analysis.make_run_summary import make_run_summary
 from deepska.glitch.analysis.sweep import run_sweep, save_sweep
-from deepska.glitch.data.paper_inputs import PaperInputs, vela_path
+from deepska.glitch.data.paper_inputs import PaperInputs
 from deepska.glitch.data.paper_vela import paper_vela
 from deepska.glitch.glitch_rise_model.drag.make_b_profile import make_b_profile
 from deepska.glitch.glitch_rise_model.eos.negele_vautherin_electron_crust import p_crust
@@ -100,7 +100,7 @@ def sweep() -> tuple[Grid, Grid]:
     :returns values: The swept values.
     """
     t_start = time.time()
-    vela = paper_vela(vela_path, vela_2016_default.t_end)
+    vela = paper_vela(vela_2016_default.t_end)
     t_hist = vela_2016_default.dt * np.arange(
         1, vela_2016_default.n_t + 1
     )  # time of every step

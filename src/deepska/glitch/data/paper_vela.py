@@ -82,7 +82,6 @@ def vela_data(
 
 
 def paper_vela(t_max: float, path: str | Path | io.StringIO | None = None) -> Vela:
-def paper_vela(path: str, t_max: float) -> Vela:
     """
     Load the Vela data with the glitch time and bin width of the paper.
 
@@ -91,6 +90,13 @@ def paper_vela(path: str, t_max: float) -> Vela:
     :returns: The Vela arrays the figures need.
     """
     vela_2016_default = PaperInputs.vela_2016_default()
+
+    if path is None:
+        source_req = requests.get(
+            "https://github.com/NSs-FLF-RHUL/deepSKA/releases/download/glitchsim-regression-outputs/palfreyman2018_vela_glitch_residuals.csv",
+            timeout=60,
+        )
+        path = io.StringIO(source_req.text)
 
     t_bins, vela_bin, dt_shift, cum_data, t_all, vela_all, t_raw, res_raw = vela_data(
         path,

@@ -28,7 +28,7 @@ import numpy as np
 from deepska.glitch.analysis.grid import grid_check, grid_variants
 from deepska.glitch.analysis.make_run_summary import make_run_summary
 from deepska.glitch.analysis.sensitivity import sensitivity
-from deepska.glitch.data.paper_inputs import PaperInputs, vela_path
+from deepska.glitch.data.paper_inputs import PaperInputs
 from deepska.glitch.data.paper_vela import paper_vela
 from deepska.glitch.glitch_rise_model.drag.make_b_profile import make_b_profile
 from deepska.glitch.glitch_rise_model.eos.negele_vautherin_electron_crust import p_crust
@@ -91,7 +91,7 @@ def sensitivity_run() -> tuple[Outputs, Outputs, list[tuple[str, Outputs]]]:
     :returns grid_rows: A (label, outputs) row per grid variant.
     """
     t_start = time.time()
-    vela = paper_vela(vela_path, vela_2016_default.t_end)
+    vela = paper_vela(vela_2016_default.t_end)
     t_hist = vela_2016_default.dt * np.arange(
         1, vela_2016_default.n_t + 1
     )  # time of every step

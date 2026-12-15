@@ -19,7 +19,7 @@ from jax import Array
 
 from deepska.glitch.data.b_data import rho_b_data
 from deepska.glitch.data.constants import km
-from deepska.glitch.data.paper_inputs import PaperInputs, vela_path
+from deepska.glitch.data.paper_inputs import PaperInputs
 from deepska.glitch.data.paper_vela import paper_vela
 from deepska.glitch.glitch_rise_model.drag.b_cases import b_cases
 from deepska.glitch.glitch_rise_model.drag.p_b import b_all, delta_v_all, f_all, p_b
@@ -98,7 +98,7 @@ def paper() -> None:
         rho_b_data=rho_b_data,
         bcore_range=vela_2016_default.bcore_range,
     )
-    paper_output(arrays, spin, paper_vela(vela_path, vela_2016_default.t_end))
+    paper_output(arrays, spin, paper_vela(vela_2016_default.t_end))
 
 
 if __name__ == "__main__":

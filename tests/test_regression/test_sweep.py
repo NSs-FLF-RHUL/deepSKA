@@ -22,23 +22,7 @@ import pytest
 from deepska.glitch.analysis.closest_run import closest_run
 from deepska.glitch.analysis.make_run_summary import make_run_summary
 from deepska.glitch.analysis.sweep import run_sweep
-from deepska.glitch.data.paper_inputs import (
-    PROFILE_STEPS,
-    dom_crit,
-    dr,
-    dt,
-    m0,
-    n_shells,
-    n_t,
-    n_tov,
-    omega0,
-    r0,
-    rho_cc,
-    rho_d,
-    rho_min,
-    t_end,
-    vela_path,
-)
+from deepska.glitch.data.paper_inputs import PaperInputs
 from deepska.glitch.data.paper_vela import paper_vela
 from deepska.glitch.glitch_rise_model.drag.make_b_profile import make_b_profile
 from deepska.glitch.glitch_rise_model.eos.negele_vautherin_electron_crust import p_crust
@@ -108,7 +92,7 @@ def test_regression_sweep(
     moving this code somewhere common inside the package (maybe a workflows / analysis
     folder?) so that it's not repeated.
     """
-    vela = paper_vela(vela_2016_default.t_end, vela_path)
+    vela = paper_vela(vela_2016_default.t_end)
     t_hist = vela_2016_default.dt * np.arange(
         1, vela_2016_default.n_t + 1
     )  # time of every step
