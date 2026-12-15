@@ -65,9 +65,9 @@ INPUTS = {
 
 @pytest.mark.regression
 def test_regression_sensitivity_run(
-    regression_data: Path,
-    base_ref: str = "sensitivity-base-outputs.npz",
-    slopes_ref: str = "sensitivity-slopes-outputs.npz",
+        regression_data: Path,
+        base_ref: str = "sensitivity-base-outputs.npz",
+        slopes_ref: str = "sensitivity-slopes-outputs.npz",
 ) -> None:
     """
     Regression test for `scripts/sensitivity.py`.

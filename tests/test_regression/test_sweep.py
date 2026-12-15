@@ -77,11 +77,11 @@ folder = "sweeps"  # made in the folder you run from
 
 @pytest.mark.regression
 def test_regression_sweep(
-    regression_data: Path,
-    draws_ref: str = "sweep-draws.npz",
-    out_ref: str = "sweep-out.npz",
-    values_ref: str = "sweep-values.npz",
-    bw_ref: str = "sweep-best-and-where.npz",
+        regression_data: Path,
+        draws_ref: str = "sweep-draws.npz",
+        out_ref: str = "sweep-out.npz",
+        values_ref: str = "sweep-values.npz",
+        bw_ref: str = "sweep-best-and-where.npz",
 ) -> None:
     """
     Regression test for `scripts/sweep.py`.

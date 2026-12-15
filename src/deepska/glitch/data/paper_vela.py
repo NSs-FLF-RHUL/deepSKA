@@ -96,6 +96,7 @@ def paper_vela(t_max: float, path: str | Path | io.StringIO | None = None) -> Ve
             "https://github.com/NSs-FLF-RHUL/deepSKA/releases/download/glitchsim-regression-outputs/palfreyman2018_vela_glitch_residuals.csv",
             timeout=60,
         )
+
         path = io.StringIO(source_req.text)
 
     t_bins, vela_bin, dt_shift, cum_data, t_all, vela_all, t_raw, res_raw = vela_data(
