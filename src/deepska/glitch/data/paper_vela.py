@@ -2,8 +2,6 @@
 """The Vela data as the paper figures use it."""
 
 from deepska.glitch.data.paper_inputs import PaperInputs
-from deepska.glitch.data.vela_data import vela_data
-from deepska.glitch.data.vela_up_to import vela_up_to
 from deepska.glitch.kinds import Vela
 import io
 from pathlib import Path
@@ -12,13 +10,12 @@ import numpy as np
 import requests
 
 from deepska.glitch.data.constants import day, ms, ns
-from deepska.glitch.data.paper_inputs import t_0, t_g, vela_bin_width
 from deepska.glitch.kinds import Arr, Vela
 from deepska.glitch.numerics.bin_series import bin_series
 
 
 def vela_up_to(
-    t_bins: Arr, vela_bin: Arr, cum_data: Arr, t_max: float
+        t_bins: Arr, vela_bin: Arr, cum_data: Arr, t_max: float
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """
     Cut the binned Vela data off at a time.
@@ -34,7 +31,7 @@ def vela_up_to(
 
 
 def vela_from_glitch(
-    centre: Arr, vela_bin: Arr
+        centre: Arr, vela_bin: Arr
 ) -> tuple[np.ndarray, np.ndarray, float, np.ndarray]:
     """
     Cut the binned Vela data to start at the glitch.
@@ -56,7 +53,7 @@ def vela_from_glitch(
 
 
 def vela_data(
-    path: str | Path | io.StringIO, t_g: float, t_0: float, width: float
+        path: str | Path | io.StringIO, t_g: float, t_0: float, width: float
 ) -> tuple[np.ndarray, ...]:
     """
     Read the Vela timing residuals and bin them.
