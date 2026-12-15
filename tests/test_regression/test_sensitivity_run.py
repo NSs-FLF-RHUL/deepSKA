@@ -65,9 +65,9 @@ INPUTS = {
 
 @pytest.mark.regression
 def test_regression_sensitivity_run(
-    regression_data: Path,
-    base_ref: str = "sensitivity-base-outputs.npz",
-    slopes_ref: str = "sensitivity-slopes-outputs.npz",
+        regression_data: Path,
+        base_ref: str = "sensitivity-base-outputs.npz",
+        slopes_ref: str = "sensitivity-slopes-outputs.npz",
 ) -> None:
     """
     Regression test for `scripts/sensitivity.py`.
@@ -78,7 +78,7 @@ def test_regression_sensitivity_run(
     moving this code somewhere common inside the package (maybe a workflows / analysis
     folder?) so that it's not repeated.
     """
-    vela = paper_vela(vela_path, vela_2016_default.t_end)
+    vela = paper_vela(vela_2016_default.t_end, vela_path)
     t_hist = vela_2016_default.dt * np.arange(1, vela_2016_default.n_t + 1)
 
     summary = make_run_summary(t_hist, vela, vela_2016_default.dt, keep_dnu=True)

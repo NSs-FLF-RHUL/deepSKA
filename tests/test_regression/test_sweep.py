@@ -77,11 +77,11 @@ folder = "sweeps"  # made in the folder you run from
 
 @pytest.mark.regression
 def test_regression_sweep(
-    regression_data: Path,
-    draws_ref: str = "sweep-draws.npz",
-    out_ref: str = "sweep-out.npz",
-    values_ref: str = "sweep-values.npz",
-    bw_ref: str = "sweep-best-and-where.npz",
+        regression_data: Path,
+        draws_ref: str = "sweep-draws.npz",
+        out_ref: str = "sweep-out.npz",
+        values_ref: str = "sweep-values.npz",
+        bw_ref: str = "sweep-best-and-where.npz",
 ) -> None:
     """
     Regression test for `scripts/sweep.py`.
@@ -92,7 +92,7 @@ def test_regression_sweep(
     moving this code somewhere common inside the package (maybe a workflows / analysis
     folder?) so that it's not repeated.
     """
-    vela = paper_vela(vela_path, vela_2016_default.t_end)
+    vela = paper_vela(vela_2016_default.t_end, vela_path)
     t_hist = vela_2016_default.dt * np.arange(
         1, vela_2016_default.n_t + 1
     )  # time of every step
