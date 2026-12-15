@@ -70,8 +70,9 @@ class PaperInputs:
 
     @classmethod
     def vela_2016_default(cls) -> "PaperInputs":
-        """Create an instance of the class with parameter values from Graber et al., 2018.
-        
+        """
+        Create an instance of the class with parameter values from Graber et al., 2018.
+
         Note that this is identical to creating an instance without passing any explicit
         parameter values.
         It is included as a method for code-readability and expressive-ness purposes.
