@@ -2,7 +2,6 @@
 """Inputs for the paper run, Graber et al 2018 on the Vela 2016 glitch, all cgs."""
 
 from dataclasses import dataclass, field
-from pathlib import Path
 
 import jax.numpy as jnp
 
@@ -86,9 +85,3 @@ class PaperInputs:
         self.rho_b = jnp.logspace(jnp.log10(self.rho_d), jnp.log10(self.rho_cc), 400)
         self.k_a = len(self.b_flat)
         self.k_c = self.k_a + 2
-
-
-# sits next to this file
-vela_path = str(
-    Path(__file__).resolve().parent / "palfreyman2018_vela_glitch_residuals.csv"
-)
